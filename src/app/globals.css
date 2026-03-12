@@ -1,0 +1,222 @@
+/* src/app/globals.css */
+
+@import "tailwindcss";
+
+/* ============================================
+   TAILWIND v4 THEME — Custom Design Tokens
+   ============================================ */
+@theme {
+  /* Brand Colors */
+  --color-terracotta-50:  #fdf2ef;
+  --color-terracotta-100: #fae0d8;
+  --color-terracotta-200: #f5bfb0;
+  --color-terracotta-300: #ed9480;
+  --color-terracotta-400: #e2614d;
+  --color-terracotta-500: #C1440E;
+  --color-terracotta-600: #a5380b;
+  --color-terracotta-700: #892d0a;
+  --color-terracotta-800: #6e250c;
+  --color-terracotta-900: #5a200e;
+
+  --color-saffron-50:  #fffbeb;
+  --color-saffron-100: #fef3c7;
+  --color-saffron-200: #fde68a;
+  --color-saffron-300: #fcd34d;
+  --color-saffron-400: #fbbf24;
+  --color-saffron-500: #E8A000;
+  --color-saffron-600: #d97706;
+  --color-saffron-700: #b45309;
+  --color-saffron-800: #92400e;
+  --color-saffron-900: #78350f;
+
+  --color-olive-50:  #f6f7ef;
+  --color-olive-100: #ebecdb;
+  --color-olive-200: #d5d9b6;
+  --color-olive-300: #b8c088;
+  --color-olive-400: #9aa85f;
+  --color-olive-500: #6B7C3B;
+  --color-olive-600: #5a692f;
+  --color-olive-700: #485427;
+  --color-olive-800: #3b4421;
+  --color-olive-900: #31381d;
+
+  --color-cream:      #FAF6EF;
+  --color-warm-white: #FFFBF5;
+  --color-charcoal:   #2C2C2C;
+
+  /* Fonts */
+  --font-heading: var(--font-playfair), Georgia, serif;
+  --font-body:    var(--font-nunito), system-ui, sans-serif;
+
+  /* Shadows */
+  --shadow-warm:       0 4px 20px rgba(193, 68, 14, 0.15);
+  --shadow-warm-lg:    0 8px 40px rgba(193, 68, 14, 0.2);
+  --shadow-card:       0 2px 15px rgba(0,0,0,0.08);
+  --shadow-card-hover: 0 8px 30px rgba(0,0,0,0.15);
+
+  /* Border radius */
+  --radius-4xl: 2rem;
+
+  /* Animations */
+  --animate-fade-up:  fadeUp 0.6s ease-out forwards;
+  --animate-fade-in:  fadeIn 0.4s ease-out forwards;
+  --animate-float:    float 3s ease-in-out infinite;
+  --animate-shimmer:  shimmer 2s linear infinite;
+
+  @keyframes fadeUp {
+    0%   { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-warm-white);
+    color: var(--color-charcoal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
+
+  ::selection { background-color: #C1440E; color: white; }
+
+  ::-webkit-scrollbar       { width: 6px; }
+  ::-webkit-scrollbar-track { background: #FAF6EF; }
+  ::-webkit-scrollbar-thumb { background: #C1440E; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #a5380b; }
+}
+
+/* ============================================
+   COMPONENT UTILITIES
+   ============================================ */
+@layer utilities {
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: 9999px;
+    font-weight: 600; font-family: var(--font-body);
+    background-color: var(--color-terracotta-500); color: white;
+    box-shadow: var(--shadow-warm); transition: all 0.3s ease;
+  }
+  .btn-primary:hover {
+    background-color: var(--color-terracotta-600);
+    box-shadow: var(--shadow-warm-lg); transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: 9999px;
+    font-weight: 600; font-family: var(--font-body);
+    background-color: transparent; color: var(--color-terracotta-500);
+    border: 2px solid var(--color-terracotta-500); transition: all 0.3s ease;
+  }
+  .btn-secondary:hover { background-color: var(--color-terracotta-500); color: white; }
+
+  .card {
+    background-color: white; border-radius: 1rem;
+    box-shadow: var(--shadow-card); transition: all 0.3s ease;
+  }
+  .card:hover { box-shadow: var(--shadow-card-hover); }
+
+  .section-padding { padding-top: 4rem; padding-bottom: 4rem; }
+  @media (min-width: 768px) { .section-padding { padding-top: 6rem; padding-bottom: 6rem; } }
+
+  .container-custom {
+    max-width: 80rem; margin-left: auto; margin-right: auto;
+    padding-left: 1rem; padding-right: 1rem;
+  }
+  @media (min-width: 640px)  { .container-custom { padding-left: 1.5rem; padding-right: 1.5rem; } }
+  @media (min-width: 1024px) { .container-custom { padding-left: 2rem; padding-right: 2rem; } }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    font-weight: 700; color: var(--color-charcoal);
+  }
+
+  .section-subtitle {
+    font-family: var(--font-body); font-size: 1.125rem; color: #6b7280;
+    margin-top: 0.75rem; max-width: 42rem; margin-left: auto; margin-right: auto;
+  }
+
+  .title-line {
+    width: 4rem; height: 4px;
+    background-color: var(--color-terracotta-500);
+    margin: 1rem auto 0; border-radius: 9999px;
+  }
+
+  .form-input {
+    width: 100%; padding: 0.75rem 1rem; border-radius: 0.75rem;
+    border: 1px solid #e5e7eb; background-color: white;
+    font-family: var(--font-body); color: var(--color-charcoal);
+    transition: all 0.2s; outline: none;
+  }
+  .form-input:focus {
+    border-color: var(--color-terracotta-400);
+    box-shadow: 0 0 0 3px rgba(193, 68, 14, 0.15);
+  }
+  .form-input::placeholder { color: #9ca3af; }
+
+  .form-label {
+    display: block; font-size: 0.875rem; font-weight: 600;
+    color: var(--color-charcoal); margin-bottom: 0.375rem;
+    font-family: var(--font-body);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--color-terracotta-500), var(--color-saffron-500));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .sidebar-link {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.75rem 1rem; border-radius: 0.75rem;
+    color: #4b5563; font-family: var(--font-body); font-weight: 500;
+    transition: all 0.2s; text-decoration: none;
+  }
+  .sidebar-link:hover { background-color: #fdf2ef; color: var(--color-terracotta-600); }
+  .sidebar-link.active { background-color: var(--color-terracotta-500); color: white; }
+
+  .halal-badge {
+    display: inline-flex; align-items: center; gap: 0.25rem;
+    padding: 0.25rem 0.625rem; border-radius: 9999px;
+    background-color: var(--color-olive-500); color: white;
+    font-size: 0.75rem; font-weight: 600; font-family: var(--font-body);
+  }
+
+  .best-seller-badge {
+    display: inline-flex; align-items: center; gap: 0.25rem;
+    padding: 0.25rem 0.625rem; border-radius: 9999px;
+    background-color: var(--color-saffron-500); color: white;
+    font-size: 0.75rem; font-weight: 700; font-family: var(--font-body);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+}
+
+/* ============================================
+   SWIPER OVERRIDES
+   ============================================ */
+.swiper-pagination-bullet { background: white !important; opacity: 0.6 !important; }
+.swiper-pagination-bullet-active {
+  background: #C1440E !important; opacity: 1 !important;
+  width: 24px !important; border-radius: 4px !important;
+  transition: width 0.3s ease !important;
+}
